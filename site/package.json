@@ -1,0 +1,10 @@
+{
+  "name": "neural-gig",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Neural Gig - AI Projects & Services Freelancing Platform (PUSL2019 coursework)",
+  "type": "module",
+  "dependencies": {
+    "mssql": "^11.0.1"
+  }
+}
