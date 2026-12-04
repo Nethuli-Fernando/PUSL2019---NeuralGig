@@ -1,10 +1,4 @@
-SET ANSI_NULLS ON;
-SET QUOTED_IDENTIFIER ON;
-GO
-USE FreelanceDB;
-GO
-
--- AI_Category
+-- AI Categories
 INSERT INTO AI_Category (CategoryName, Description) VALUES
 (N'Machine Learning', N'Predictive modeling, classification, and regression algorithms'),
 (N'Deep Learning', N'Neural networks, CNNs, RNNs, and complex pattern recognition'),
@@ -18,7 +12,7 @@ INSERT INTO AI_Category (CategoryName, Description) VALUES
 (N'Robotics & Automation', N'AI integration for physical robotics and automated workflows');
 GO
 
--- AI_Skill
+-- AI Skills
 INSERT INTO AI_Skill (SkillName, CategoryID, Description) VALUES
 (N'Scikit-learn Modeling', 1, N'Classical ML models using scikit-learn'),
 (N'Time Series Forecasting', 1, N'ARIMA, Prophet and LSTM based forecasting'),
@@ -37,7 +31,7 @@ INSERT INTO AI_Skill (SkillName, CategoryID, Description) VALUES
 (N'SQL & Data Cleaning', 6, N'Data wrangling and quality assurance');
 GO
 
--- Freelancer
+-- Freelancers
 INSERT INTO Freelancer (FirstName, LastName, Email, Headline, Country, HourlyRate, ExperienceYears, Availability, JoinedDate) VALUES
 (N'Minho', N'Park', N'minho.park@gmail.com', N'ML engineer for churn, credit and demand models', N'South Korea', 55.00, 7, N'Available', N'2026-12-01'),
 (N'Jia', N'Lin', N'jia.lin@gmail.com', N'Computer vision and CNN specialist', N'China', 60.00, 8, N'Busy', N'2026-12-01'),
@@ -63,7 +57,7 @@ INSERT INTO Freelancer (FirstName, LastName, Email, Headline, Country, HourlyRat
 (N'Hana', N'Takahashi', N'hana.takahashi@gmail.com', N'Junior medical image analyst', N'Japan', 50.00, 3, N'Available', N'2026-12-05');
 GO
 
--- Client
+-- Clients
 INSERT INTO Client (ClientName, Email, Organization, ContactNo, City, Country, CreatedDate) VALUES
 (N'Amara Diallo', N'amara.diallo@dakarecom.com', N'Dakar E-Commerce Group', N'+221-33-555-0101', N'Dakar', N'Senegal', N'2026-12-01'),
 (N'Tariro Moyo', N'tariro.moyo@hararagritech.com', N'Harare AgriTech', N'+263-24-555-0102', N'Harare', N'Zimbabwe', N'2026-12-01'),
@@ -85,7 +79,7 @@ INSERT INTO Client (ClientName, Email, Organization, ContactNo, City, Country, C
 (N'Chamodi Gunasekara', N'chamodi.g@kurutextiles.lk', N'Kurunegala Textiles', N'+94-37-555-0118', N'Kurunegala', N'Sri Lanka', N'2026-12-05');
 GO
 
--- AdminStaff
+-- Admin Staff
 INSERT INTO AdminStaff (FullName, Email, Role, CreatedDate) VALUES
 (N'Nethuli Fernando', N'nethuli.fernando@neuralgig.com', N'Administrator', N'2026-11-30'),
 (N'Sashen Liyanage', N'sashen.liyanage@neuralgig.com', N'Administrator', N'2026-11-30'),
@@ -95,7 +89,7 @@ INSERT INTO AdminStaff (FullName, Email, Role, CreatedDate) VALUES
 (N'Sonali Niroshini', N'sonali.niroshini@neuralgig.com', N'Administrator', N'2026-11-30');
 GO
 
--- AI_Service
+-- Standard AI Services
 INSERT INTO AI_Service (CategoryID, ServiceName, Description, BasePrice, StandardDeliveryDays) VALUES
 (5, N'Custom Chatbot Development', N'RAG-based or API-driven chatbot for support and sales', 1200.00, 14),
 (1, N'Predictive Model Development', N'End-to-end predictive model with evaluation report', 1500.00, 21),
@@ -109,7 +103,7 @@ INSERT INTO AI_Service (CategoryID, ServiceName, Description, BasePrice, Standar
 (10, N'Warehouse Route Optimization', N'AI-driven route optimisation for picker robots', 4800.00, 40);
 GO
 
--- Freelancer_Skill
+-- Freelancer Skills
 INSERT INTO Freelancer_Skill (FreelancerID, SkillID, ProficiencyLevel, YearsOfExperience, IsVerified) VALUES
 (1, 1, N'Expert', 5.0, 1),
 (1, 2, N'Advanced', 3.5, 1),
@@ -162,7 +156,7 @@ INSERT INTO Freelancer_Skill (FreelancerID, SkillID, ProficiencyLevel, YearsOfEx
 (22, 3, N'Intermediate', 2.0, 0);
 GO
 
--- Freelancer_Service
+-- Freelancer Services
 INSERT INTO Freelancer_Service (FreelancerID, ServiceID, CustomRate, DeliveryDays, IsAvailable) VALUES
 (1, 2, 1450.00, 20, 1),
 (1, 5, 1650.00, 18, 1),
@@ -200,7 +194,7 @@ INSERT INTO Freelancer_Service (FreelancerID, ServiceID, CustomRate, DeliveryDay
 (22, 3, 1900.00, 30, 1);
 GO
 
--- Project
+-- Projects
 INSERT INTO Project (ClientID, CategoryID, Title, Description, Budget, PostedDate, Deadline, Status) VALUES
 (1, 5, N'Custom Customer Support Chatbot', N'Build a RAG-based chatbot using an LLM API for e-commerce support.', 1200.00, N'2027-01-05', N'2027-02-20', N'Open'),
 (3, 4, N'Automated Defect Detection on Assembly Line', N'Computer vision model to spot manufacturing defects from camera feeds.', 3500.00, N'2027-01-06', N'2027-03-20', N'In Progress'),
@@ -221,7 +215,7 @@ INSERT INTO Project (ClientID, CategoryID, Title, Description, Budget, PostedDat
 (16, 1, N'Patient No-Show Prediction', N'Predict missed clinic appointments and show results on a dashboard.', 1400.00, N'2027-01-20', N'2027-03-10', N'Open');
 GO
 
--- Project_Requirement
+-- Project Requirements
 INSERT INTO Project_Requirement (ProjectID, SkillID, Description, MinProficiency, MinExperience, IsMandatory) VALUES
 (1, 7, N'RAG pipeline design', N'Advanced', 2.0, 1),
 (1, 6, N'LLM API integration', N'Intermediate', 1.0, 0),
@@ -255,9 +249,11 @@ INSERT INTO Project_Requirement (ProjectID, SkillID, Description, MinProficiency
 (17, 10, N'Clinic dashboard', N'Intermediate', 1.0, 0);
 GO
 
+-- Temporarily disable validation trigger so historical/closed project proposals can be seeded
 DISABLE TRIGGER dbo.trg_Proposal_Validate ON dbo.Proposal;
 GO
--- Proposal
+
+-- Proposals
 INSERT INTO Proposal (ProjectID, FreelancerID, BidAmount, DeliveryDays, Message, Status, SubmittedDate) VALUES
 (1, 3, 1150.00, 14, N'I have built several RAG support bots for retail.', N'Submitted', N'2027-01-06'),
 (1, 4, 1200.00, 12, N'Strong experience in prompt engineering and RAG.', N'Submitted', N'2027-01-07'),
@@ -296,10 +292,11 @@ INSERT INTO Proposal (ProjectID, FreelancerID, BidAmount, DeliveryDays, Message,
 (17, 15, 1400.00, 18, N'Model plus Power BI clinic dashboard.', N'Submitted', N'2027-01-21');
 GO
 
+-- Re-enable proposal validation trigger now that seed data is loaded
 ENABLE TRIGGER dbo.trg_Proposal_Validate ON dbo.Proposal;
 GO
 
--- Assignment
+-- Assignments
 INSERT INTO Assignment (ProjectID, FreelancerID, ProposalID, AgreedAmount, StartDate, EndDate, Status) VALUES
 (2, 6, 4, 3400.00, N'2027-01-09', NULL, N'Active'),
 (4, 3, 8, 900.00, N'2026-12-10', N'2026-12-19', N'Completed'),
@@ -313,7 +310,7 @@ INSERT INTO Assignment (ProjectID, FreelancerID, ProposalID, AgreedAmount, Start
 (13, 1, 23, 1550.00, N'2026-12-06', N'2027-01-14', N'Completed');
 GO
 
--- Payment
+-- Payments
 INSERT INTO Payment (AssignmentID, Amount, PaymentType, PaymentMethod, Status, PaymentDate) VALUES
 (1, 1700.00, N'Advance', N'Bank Transfer', N'Paid', N'2027-01-09'),
 (1, 1700.00, N'Final', N'Bank Transfer', N'Pending', NULL),
@@ -335,7 +332,7 @@ INSERT INTO Payment (AssignmentID, Amount, PaymentType, PaymentMethod, Status, P
 (10, 775.00, N'Final', N'Card', N'Paid', N'2027-01-14');
 GO
 
--- Review
+-- Reviews
 INSERT INTO Review (AssignmentID, ReviewerRole, Rating, Comments, ReviewDate) VALUES
 (2, N'Client', 5, N'Sentiment analyzer delivered on time and very accurate.', N'2026-12-21'),
 (2, N'Freelancer', 4, N'Clear requirements, though scope grew slightly.', N'2026-12-22'),
@@ -349,7 +346,7 @@ INSERT INTO Review (AssignmentID, ReviewerRole, Rating, Comments, ReviewDate) VA
 (10, N'Freelancer', 3, N'Requirements changed twice during the project.', N'2027-01-17');
 GO
 
--- Complaint
+-- Complaints
 INSERT INTO Complaint (ProjectID, ClientID, FreelancerID, Subject, Details, Status, HandledByAdminID, CreatedDate, ResolvedDate) VALUES
 (2, 3, NULL, N'Delayed milestone report', N'Freelancer has not shared the weekly progress report for two weeks.', N'Under Review', 3, N'2027-01-28', NULL),
 (4, NULL, 3, N'Scope creep requested', N'Client asked for additional dashboards beyond the agreed scope.', N'Resolved', 2, N'2026-12-14', N'2026-12-16'),
@@ -363,7 +360,7 @@ INSERT INTO Complaint (ProjectID, ClientID, FreelancerID, Subject, Details, Stat
 (13, 5, NULL, N'Documentation incomplete', N'Delivered model lacked complete documentation.', N'Resolved', 6, N'2027-01-18', N'2027-01-22');
 GO
 
--- Portfolio
+-- Portfolios
 INSERT INTO Portfolio (FreelancerID, CategoryID, Title, Description, ToolsUsed, ProjectURL, PublishedDate, Status) VALUES
 (1, 1, N'Telecom Churn Model with SHAP', N'XGBoost churn model with SHAP explanations for 2M subscribers.', N'Python, XGBoost, SHAP', N'https://portfolio.neuralgig.dev/minho/churn', N'2026-12-02', N'Published'),
 (1, 1, N'Retail Demand Forecast', N'Weekly demand forecast cutting stock-outs by 18%.', N'Prophet, LightGBM', N'https://portfolio.neuralgig.dev/minho/demand', N'2026-12-08', N'Published'),
@@ -394,7 +391,7 @@ INSERT INTO Portfolio (FreelancerID, CategoryID, Title, Description, ToolsUsed, 
 (22, 4, N'Skin Lesion Screener', N'Student project classifying skin lesion images.', N'Keras', N'https://portfolio.neuralgig.dev/hana/skin', N'2026-12-09', N'Draft');
 GO
 
--- UserAccount
+-- User Accounts
 INSERT INTO UserAccount (Email, AccountRole, AuthProvider, PasswordHash, FreelancerID, ClientID, AdminID, CreatedDate) VALUES
 (N'nethuli.fernando@neuralgig.com', N'Admin', N'Email', HASHBYTES('SHA2_256', 'Admin@2026'), NULL, NULL, 1, N'2026-11-30'),
 (N'sashen.liyanage@neuralgig.com', N'Admin', N'Email', HASHBYTES('SHA2_256', 'Admin@2026'), NULL, NULL, 2, N'2026-11-30'),
@@ -442,24 +439,4 @@ INSERT INTO UserAccount (Email, AccountRole, AuthProvider, PasswordHash, Freelan
 (N'hiruni.r@jaffnahealth.lk', N'Client', N'Email', HASHBYTES('SHA2_256', 'Demo@2026'), NULL, 16, NULL, N'2026-12-04'),
 (N'ravindu.d@mataralogistics.lk', N'Client', N'Email', HASHBYTES('SHA2_256', 'Demo@2026'), NULL, 17, NULL, N'2026-12-05'),
 (N'chamodi.g@kurutextiles.lk', N'Client', N'Email', HASHBYTES('SHA2_256', 'Demo@2026'), NULL, 18, NULL, N'2026-12-05');
-GO
-
--- Row counts
-SELECT 'AI_Category' AS TableName, COUNT(*) AS TotalRows FROM AI_Category UNION ALL
-SELECT 'AI_Skill', COUNT(*) FROM AI_Skill UNION ALL
-SELECT 'Freelancer', COUNT(*) FROM Freelancer UNION ALL
-SELECT 'Client', COUNT(*) FROM Client UNION ALL
-SELECT 'AdminStaff', COUNT(*) FROM AdminStaff UNION ALL
-SELECT 'AI_Service', COUNT(*) FROM AI_Service UNION ALL
-SELECT 'Freelancer_Skill', COUNT(*) FROM Freelancer_Skill UNION ALL
-SELECT 'Freelancer_Service', COUNT(*) FROM Freelancer_Service UNION ALL
-SELECT 'Project', COUNT(*) FROM Project UNION ALL
-SELECT 'Project_Requirement', COUNT(*) FROM Project_Requirement UNION ALL
-SELECT 'Proposal', COUNT(*) FROM Proposal UNION ALL
-SELECT 'Assignment', COUNT(*) FROM Assignment UNION ALL
-SELECT 'Payment', COUNT(*) FROM Payment UNION ALL
-SELECT 'Review', COUNT(*) FROM Review UNION ALL
-SELECT 'Complaint', COUNT(*) FROM Complaint UNION ALL
-SELECT 'Portfolio', COUNT(*) FROM Portfolio UNION ALL
-SELECT 'UserAccount', COUNT(*) FROM UserAccount;
 GO
