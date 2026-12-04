@@ -1,3 +1,4 @@
+---------CLAUDE WAS USED FOR THIS AS FAILURES OCCURED (FOR SITE POLISH PURPOSES)-------
 USE master;
 GO
 IF NOT EXISTS (SELECT 1 FROM sys.server_principals WHERE name = 'neuralgig_app')
