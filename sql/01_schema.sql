@@ -1,3 +1,16 @@
+---------IN CASE FreelanceDB ALREADY EXISTS IN SSMS (Used Claude for this for learning purposes)---------
+SET ANSI_NULLS ON;
+SET QUOTED_IDENTIFIER ON;
+GO
+USE master;
+GO
+IF DB_ID('FreelanceDB') IS NOT NULL
+BEGIN
+    ALTER DATABASE FreelanceDB SET SINGLE_USER WITH ROLLBACK IMMEDIATE;
+    DROP DATABASE FreelanceDB;
+END
+GO
+--------CREATE DATABASE FreelanceDB-------
 CREATE DATABASE FreelanceDB;
 GO
 USE FreelanceDB;
