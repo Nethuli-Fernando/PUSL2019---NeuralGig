@@ -1,25 +1,20 @@
--- Creating database
 CREATE DATABASE FreelanceDB;
 GO
 USE FreelanceDB;
 GO
-
--- AI_Category
+----------------TABLES--------------------
 CREATE TABLE AI_Category (
     CategoryID    INT IDENTITY PRIMARY KEY,
     CategoryName  NVARCHAR(100) NOT NULL UNIQUE,
     Description   NVARCHAR(255) NOT NULL
 );
 
--- AI_Skill
 CREATE TABLE AI_Skill (
     SkillID      INT IDENTITY PRIMARY KEY,
     SkillName    NVARCHAR(100) NOT NULL UNIQUE,
     CategoryID   INT NOT NULL REFERENCES AI_Category(CategoryID),
     Description  NVARCHAR(255) NULL
 );
-
--- Freelancer
 CREATE TABLE Freelancer (
     FreelancerID     INT IDENTITY PRIMARY KEY,
     FirstName        NVARCHAR(50)  NOT NULL,
@@ -35,7 +30,6 @@ CREATE TABLE Freelancer (
     AvgRating        DECIMAL(3,2) NULL CHECK (AvgRating BETWEEN 1 AND 5)
 );
 
--- Client
 CREATE TABLE Client (
     ClientID      INT IDENTITY PRIMARY KEY,
     ClientName    NVARCHAR(100) NOT NULL,
@@ -47,7 +41,6 @@ CREATE TABLE Client (
     CreatedDate   DATE NOT NULL DEFAULT GETDATE()
 );
 
--- AdminStaff
 CREATE TABLE AdminStaff (
     AdminID      INT IDENTITY PRIMARY KEY,
     FullName     NVARCHAR(100) NOT NULL,
@@ -57,7 +50,6 @@ CREATE TABLE AdminStaff (
     CreatedDate  DATE NOT NULL DEFAULT GETDATE()
 );
 
--- AI_Service
 CREATE TABLE AI_Service (
     ServiceID             INT IDENTITY PRIMARY KEY,
     CategoryID            INT NOT NULL REFERENCES AI_Category(CategoryID),
@@ -67,7 +59,6 @@ CREATE TABLE AI_Service (
     StandardDeliveryDays  INT NOT NULL CHECK (StandardDeliveryDays > 0)
 );
 
--- Freelancer_Skill
 CREATE TABLE Freelancer_Skill (
     FreelancerID      INT NOT NULL REFERENCES Freelancer(FreelancerID) ON DELETE CASCADE,
     SkillID           INT NOT NULL REFERENCES AI_Skill(SkillID),
@@ -78,7 +69,6 @@ CREATE TABLE Freelancer_Skill (
     PRIMARY KEY (FreelancerID, SkillID)
 );
 
--- Freelancer_Service
 CREATE TABLE Freelancer_Service (
     FreelancerID  INT NOT NULL REFERENCES Freelancer(FreelancerID) ON DELETE CASCADE,
     ServiceID     INT NOT NULL REFERENCES AI_Service(ServiceID),
@@ -88,7 +78,6 @@ CREATE TABLE Freelancer_Service (
     PRIMARY KEY (FreelancerID, ServiceID)
 );
 
--- Project
 CREATE TABLE Project (
     ProjectID    INT IDENTITY PRIMARY KEY,
     ClientID     INT NOT NULL REFERENCES Client(ClientID),
@@ -103,7 +92,6 @@ CREATE TABLE Project (
     CHECK (Deadline >= PostedDate)
 );
 
--- Project_Requirement
 CREATE TABLE Project_Requirement (
     RequirementID   INT IDENTITY PRIMARY KEY,
     ProjectID       INT NOT NULL REFERENCES Project(ProjectID) ON DELETE CASCADE,
@@ -116,7 +104,6 @@ CREATE TABLE Project_Requirement (
     UNIQUE (ProjectID, SkillID)
 );
 
--- Proposal
 CREATE TABLE Proposal (
     ProposalID     INT IDENTITY PRIMARY KEY,
     ProjectID      INT NOT NULL REFERENCES Project(ProjectID),
@@ -131,7 +118,6 @@ CREATE TABLE Proposal (
     UNIQUE (ProposalID, ProjectID, FreelancerID)
 );
 
--- Assignment
 CREATE TABLE Assignment (
     AssignmentID       INT IDENTITY PRIMARY KEY,
     ProjectID          INT NOT NULL UNIQUE REFERENCES Project(ProjectID),
@@ -150,7 +136,6 @@ CREATE TABLE Assignment (
     CHECK (AmountPaid <= AgreedAmount)
 );
 
--- Payment
 CREATE TABLE Payment (
     PaymentID      INT IDENTITY PRIMARY KEY,
     AssignmentID   INT NOT NULL REFERENCES Assignment(AssignmentID),
@@ -165,7 +150,6 @@ CREATE TABLE Payment (
     CHECK (Status <> 'Paid' OR PaymentDate IS NOT NULL)
 );
 
--- Review
 CREATE TABLE Review (
     ReviewID      INT IDENTITY PRIMARY KEY,
     AssignmentID  INT NOT NULL REFERENCES Assignment(AssignmentID),
@@ -176,7 +160,6 @@ CREATE TABLE Review (
     UNIQUE (AssignmentID, ReviewerRole)
 );
 
--- Complaint
 CREATE TABLE Complaint (
     ComplaintID       INT IDENTITY PRIMARY KEY,
     ProjectID         INT NOT NULL REFERENCES Project(ProjectID),
@@ -196,7 +179,6 @@ CREATE TABLE Complaint (
         OR (ResolvedDate IS NOT NULL AND HandledByAdminID IS NOT NULL))
 );
 
--- Portfolio
 CREATE TABLE Portfolio (
     PortfolioID    INT IDENTITY PRIMARY KEY,
     FreelancerID   INT NOT NULL REFERENCES Freelancer(FreelancerID) ON DELETE CASCADE,
@@ -210,7 +192,6 @@ CREATE TABLE Portfolio (
                    CHECK (Status IN ('Draft', 'Published'))
 );
 
--- UserAccount
 CREATE TABLE UserAccount (
     AccountID      INT IDENTITY PRIMARY KEY,
     Email          NVARCHAR(100) NOT NULL UNIQUE CHECK (Email LIKE '%_@_%._%'),
@@ -229,7 +210,8 @@ CREATE TABLE UserAccount (
     CHECK (AuthProvider = 'Google' OR PasswordHash IS NOT NULL)
 );
 GO
--- Indexes
+
+------------INDEX--------------------
 CREATE UNIQUE INDEX UX_UA_Freelancer ON UserAccount(FreelancerID) WHERE FreelancerID IS NOT NULL;
 CREATE UNIQUE INDEX UX_UA_Client     ON UserAccount(ClientID)     WHERE ClientID IS NOT NULL;
 CREATE UNIQUE INDEX UX_UA_Admin      ON UserAccount(AdminID)      WHERE AdminID IS NOT NULL;
